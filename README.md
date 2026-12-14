@@ -1,58 +1,67 @@
-# KORAX Super Digital Platform
+# KORAX Super Platform
 
-واجهة ويب متجاوبة قابلة للتثبيت كتطبيق PWA، باللغة العربية واتجاه RTL، بهوية AMOLED سوداء ولمسات ليمونية. المشروع مستقل تماماً ولا يعتمد على أي مستودع أو قاعدة بيانات قديمة.
+KORAX Super Platform is an independent digital commerce platform project. It is separate from the older KORAX football application and must use its own backend/database.
 
-## ما الموجود داخل الحزمة؟
+The repository preserves the uploaded Arabic RTL, AMOLED/limestone-green PWA and adds an initial Android application shell, a Supabase database migration, security foundations, and automated build checks.
 
-- صفحة رئيسية ولوحة تنقل متجاوبة للهاتف والكمبيوتر.
-- كتالوج تجريبي لشحن الألعاب والبطاقات الرقمية، مع بحث وتصنيفات وسلة مشتريات.
-- تجربة مراجعة طلب وحفظ طلب اختبار محلي، مع توضيح صريح أن الدفع والشحن غير مفعّلين.
-- اختيار الدولة من مصر ودول الخليج وعدد من الدول العربية وخيار دولي.
-- شاشة مخصصة توضح استهداف Vodafone Cash وInstaPay في مصر، من دون جمع أموال أو الادعاء بوجود تكامل فعلي.
-- قسم اكتشاف أفلام ومسلسلات مع روابط بحث خارجية للعثور على منصات المشاهدة القانونية؛ لا يستضيف المشروع أي فيديو.
-- قسم لخدمات صناع المحتوى والترويج الرسمي، دون بيع متابعين أو مشاهدات وهمية.
-- ملف محلي للعميل، سجل طلبات محلي، تذكيرات اشتراكات، نقاط ومكافآت توضيحية، تذاكر دعم محلية، ومساعد إرشادي مدمج.
-- شاشة معاينة للإدارة، ليست محمية ولا تصلح لإدارة بيانات حقيقية قبل إضافة مصادقة وصلاحيات على الخادم.
-- PWA وملف Service Worker لتجربة التثبيت والعمل مع الملفات المخزنة مؤقتاً.
+## Current project state
 
-## تشغيل سريع
+This is **not yet a production store**. The existing website interface is still a static PWA. Product names/prices and entertainment entries in the current interface are illustrative. Orders, profile, reminders, and support requests saved by the current interface are local browser data. Payment, game top-up, wallet funding, and real support are not enabled.
 
-لا تحتاج الحزمة إلى تثبيت مكتبات أو إعدادات بناء:
+See [the implementation status](docs/IMPLEMENTATION-STATUS.md) for a feature-by-feature status.
 
-1. فك ضغط الملف ZIP.
-2. افتح `index.html` في المتصفح لمعاينة الواجهة الأساسية.
-3. لاختبار التثبيت والعمل دون اتصال، ارفع الملفات على استضافة HTTPS مثل GitHub Pages؛ متصفح الهاتف لا يفعّل Service Worker عند فتح الملف مباشرة من مدير الملفات.
+## Repository layout
 
-## رفع المشروع إلى GitHub
+- `index.html`, `styles.css`, `app.js`: existing Arabic RTL responsive web interface.
+- `manifest.webmanifest`, `sw.js`, `assets/`: PWA shell.
+- `android/`: Android WebView shell that packages the current website assets at build time.
+- `supabase/migrations/`: independent KORAX schema foundation. This source migration has **not** been applied to a hosted database.
+- `docs/PRODUCTION-ROADMAP.md`: phased production plan.
+- `docs/IMPLEMENTATION-STATUS.md`: verified current state and remaining blockers.
+- `SECURITY.md`: security requirements and secret-handling rules.
 
-1. أنشئ مستودعاً جديداً وفارغاً باسم `KORAX-Super-Platform`.
-2. فك ضغط الحزمة على جهازك.
-3. ارفع **محتويات المجلد** إلى جذر المستودع، وليس ملف ZIP وحده.
-4. من `Settings → Pages` اختر النشر من فرع `main` ومجلد الجذر `/`، ثم احفظ.
-5. افتح رابط GitHub Pages الذي يظهر لك بعد اكتمال النشر.
+## Web checks
 
-## تنبيه مهم قبل الإطلاق التجاري
+Requires Node.js 22 or later:
 
-هذه الحزمة إصدار واجهة PWA قابل للتجربة وليست منصة تجارة إلكترونية مكتملة من ناحية الخادم. لا يوجد فيها حالياً:
+```bash
+node --check app.js
+node --check sw.js
+node scripts/smoke-test.mjs
+```
 
-- تحصيل أموال حقيقي عبر Vodafone Cash أو InstaPay أو بطاقات الدفع.
-- مورد شحن ألعاب متصل أو تنفيذ تلقائي للطلبات.
-- محفظة مالية فعلية أو أرصدة قابلة للسحب.
-- مصادقة مستخدم أو إدارة صلاحيات إنتاجية.
-- قاعدة بيانات سحابية أو دعم فني متصل.
-- نموذج ذكاء اصطناعي خارجي؛ المساعد الحالي دليل محلي جاهز للتجربة.
+## Android debug build
 
-كل الأسعار والمنتجات وطلبات الاختبار في هذه النسخة توضيحية. لا تحول أموالاً بناءً على هذه الواجهة، ولا تعتبر ظهور الطلب في «طلباتي» دليلاً على الدفع أو تنفيذ الشحن.
+Requires JDK 17, Gradle 8.9, and Android SDK Platform 35 / Build Tools 35.0.0:
 
-## البنية المقترحة للمرحلة الإنتاجية
+```bash
+gradle -p android assembleDebug --no-daemon
+```
 
-- تطبيق ويب/PWA وعميل Android يستخدمان API واحداً.
-- خادم موثوق لمعالجة الطلبات والتحقق من الدفع وتنفيذ الشحن.
-- قاعدة بيانات منفصلة للمشروع مع سياسات RLS واختبارات صلاحيات.
-- بوابة دفع أو مزود تحصيل مرخص يدعم الدول والعملات المستهدفة، مع Webhooks موثقة للتحقق من الدفع والإرجاع.
-- موزعون معتمدون لكل لعبة وبطاقة ومنطقة، مع التحقق من شروط إعادة البيع.
-- إدارة مخزون وأسعار حسب الدولة والعملة، مع سجل تدقيق للعمليات.
-- مصادقة حقيقية، صلاحيات إدارية من جهة الخادم، تحديد معدل الطلبات، حماية من الاحتيال، نسخ احتياطي ومراقبة.
-- مراجعة قانونية وتجارية لكل اشتراك وخدمة ترويج ومحتوى مرتبط بحقوق النشر.
+GitHub Actions runs the web checks and attempts to build a debug APK. A successful debug build is not a signed Play Store release. The APK is a WebView shell around the existing PWA, not a replacement for the backend work that remains.
 
-راجع `docs/PRODUCTION-ROADMAP.md` و`SECURITY.md` قبل إطلاق أي خدمة مدفوعة.
+## Supabase setup
+
+The SQL migration is designed for a **new, dedicated KORAX project only**. Do not link this repository or run migrations against the legacy football, VPN, or any unrelated Supabase project.
+
+Before applying the migration:
+1. Create and initialize a separate KORAX Supabase project in the intended organization.
+2. Confirm its project reference is the new KORAX project.
+3. Apply the migration and run database security checks.
+4. Configure Auth redirect URLs and server-side Edge Function secrets.
+
+The migration creates catalogue, profile, order, payment, supplier routing, support, notification, coupon, reward ledger, and wallet ledger structures. It enables RLS and grants browser access only where explicitly needed. Order/payment/wallet/reward writes remain server-side. Supplier credentials, payment secrets, AI keys, and service-role keys must never be put in this public repository or browser assets.
+
+Note: Supabase projects created after the 2026 Data API exposure change require explicit grants for API access; the migration includes deliberate grants instead of relying on automatic exposure.
+
+## What must happen before real sales
+
+- Connect a dedicated Supabase project and verify Auth, RLS, role separation, and data isolation.
+- Implement and test server-side order creation, payment webhooks, reconciliation, refunds, and idempotent supplier fulfillment.
+- Obtain merchant contracts and API credentials for each payment method and launch country.
+- Obtain lawful reseller/supplier agreements for each digital product/region.
+- Replace the scripted assistant with a configured server-side AI provider.
+- Connect a genuine entertainment metadata provider and validate artwork/watch-link licensing.
+- Complete accessibility, browser, Android-device, security, privacy, terms, and regional compliance testing.
+
+Do not accept customer funds or promise fulfilment from this repository state.
