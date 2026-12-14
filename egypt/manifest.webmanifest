@@ -1,1 +1,20 @@
-{"name":"FLOUSY — فلوسي","short_name":"FLOUSY","description":"مدفوعات وخدمات مصر اليومية","start_url":"./","scope":"./","display":"standalone","background_color":"#f5f8f6","theme_color":"#079b62","lang":"ar","dir":"rtl","icons":[{"src":"assets/flousy-eg.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "TAM CASH — تم كاش",
+  "short_name": "TAM CASH",
+  "description": "مدفوعات وشحن وخدمات مصر اليومية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#079b62",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/tam-cash.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-name: FLOUSY Egypt CI
+name: TAM CASH Egypt CI
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   web-smoke:
-    name: Egypt PWA source checks
+    name: TAM CASH PWA source checks
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -79,7 +79,7 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/security-smoke.sql
 
   android-debug:
-    name: Build FLOUSY Android debug APK
+    name: Build TAM CASH Android debug APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -101,7 +101,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: flousy-egypt-android-debug
+          name: tam-cash-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
