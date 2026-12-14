@@ -142,15 +142,25 @@
       </section>
 
       <section class="page" id="page-support">
-        <div class="page-intro"><div><span class="section-kicker">WE ARE HERE</span><h1>كيف نقدر نساعدك؟</h1><p>اكتب استفسارك وسجّل تذكرة دعم على هذا الجهاز.</p></div><div class="intro-badge">☏ <span>Support center</span></div></div>
-        <div class="support-layout"><form class="support-form" id="supportForm"><h2>افتح تذكرة جديدة</h2><label>نوع الطلب<select id="supportTopic"><option>استفسار عام</option><option>طلب شحن</option><option>مشكلة في الحساب</option><option>اقتراح أو شكوى</option></select></label><label>عنوان المشكلة<input id="supportTitle" required maxlength="90" placeholder="اكتب عنواناً مختصراً"></label><label>التفاصيل<textarea id="supportMessage" required rows="5" maxlength="1000" placeholder="اشرح لنا ما حدث..."></textarea></label><button class="btn btn-primary" type="submit">إرسال التذكرة <span>←</span></button><small class="form-hint">تُحفظ التذكرة محلياً في هذا المتصفح فقط، ولا تصل لفريق دعم حقيقي قبل ربط الخادم.</small></form><div class="support-aside"><span class="support-big-icon">✳</span><h3>مساعدة بدون تعقيد</h3><p>احتفظ برقم الطلب ولا تشارك كلمة مرور اللعبة أو بيانات البطاقة البنكية مع أي شخص.</p><div class="support-chip">متوسط الاستجابة: يحدد عند الإطلاق</div></div></div>
-        <div class="section-heading section-gap"><div><span class="section-kicker">YOUR TICKETS</span><h2>تذاكري</h2></div></div><div id="ticketsList"></div>
+        <div class="page-intro"><div><span class="section-kicker">WE ARE HERE</span><h1>كيف نقدر نساعدك؟</h1><p>تواصل مع مساعدنا للأسئلة السريعة، أو افتح تذكرة تصل إلى قاعدة بيانات FLOUSY وفريق الدعم.</p></div><div class="intro-badge">☏ <span>Support center</span></div></div>
+        <div class="support-auth-card" id="supportAuthCard">
+          <div><strong id="supportAuthTitle">ادخل حسابك للتواصل مع فريق الدعم</strong><small id="supportAuthHint">تذاكرك محفوظة بأمان في حسابك ويمكنك متابعة الردود من أي جهاز.</small></div>
+          <form id="supportAuthForm" class="support-auth-form">
+            <input id="supportAuthEmail" type="email" required autocomplete="email" placeholder="البريد الإلكتروني">
+            <input id="supportAuthPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="كلمة المرور (8 أحرف على الأقل)">
+            <div class="support-auth-actions"><button class="btn btn-primary" type="submit" id="supportSignIn">تسجيل الدخول</button><button class="btn btn-secondary" type="button" id="supportSignUp">إنشاء حساب</button></div>
+          </form>
+          <div class="support-auth-actions" id="supportSignedInActions" hidden><span id="supportSignedInAs"></span><button class="btn btn-secondary" type="button" id="supportSignOut">تسجيل الخروج</button></div>
+          <p class="support-auth-status" id="supportAuthStatus" role="status">يمكنك إنشاء حساب مجاني أو تسجيل الدخول.</p>
+        </div>
+        <div class="support-layout"><form class="support-form" id="supportForm"><h2>افتح تذكرة جديدة</h2><label>نوع الطلب<select id="supportTopic"><option>استفسار عام</option><option>طلب شحن</option><option>مشكلة في الحساب</option><option>اقتراح أو شكوى</option></select></label><label>عنوان المشكلة<input id="supportTitle" required maxlength="90" placeholder="اكتب عنواناً مختصراً"></label><label>التفاصيل<textarea id="supportMessage" required rows="5" maxlength="1000" placeholder="اشرح لنا ما حدث..."></textarea></label><button class="btn btn-primary" type="submit">إرسال التذكرة <span>←</span></button><small class="form-hint">إرسال التذكرة يتطلب تسجيل الدخول. لا ترسل كلمات المرور أو أرقام البطاقات أو رموز OTP.</small></form><div class="support-aside"><span class="support-big-icon">✳</span><h3>مساعدة بدون تعقيد</h3><p>احتفظ برقم الطلب ولا تشارك كلمة مرور اللعبة أو بيانات البطاقة البنكية مع أي شخص.</p><div class="support-chip">متوسط الاستجابة: يحدد عند الإطلاق</div></div></div>
+        <div class="section-heading section-gap"><div><span class="section-kicker">YOUR TICKETS</span><h2>تذاكري</h2></div></div><div id="ticketsList"><div class="empty-state"><strong>سجّل الدخول لعرض تذاكرك</strong></div></div>
       </section>
 
       <section class="page" id="page-assistant">
         <div class="page-intro"><div><span class="section-kicker">KORAX SMART ASSISTANT</span><h1>مساعدك الرقمي</h1><p>اسأل عن الأقسام، اختيار منتج، أو طريقة متابعة الطلب.</p></div><div class="intro-badge">✳ <span>Assistant</span></div></div>
-        <div class="assistant-wrap"><div class="assistant-head"><div class="assistant-avatar">K<span>✦</span></div><div><strong>KORAX Assistant</strong><small><i></i> دليل مساعدة مدمج — دون اتصال بخدمة AI خارجية</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">أهلاً بيك! أنا مساعد KORAX. أقدر أشرح لك أقسام المنصة وأساعدك توصل للخدمة المناسبة. كيف أساعدك؟</div></div><div class="quick-questions"><button data-question="إزاي أشحن PUBG؟">شحن PUBG</button><button data-question="هل الدفع متاح في بلدي؟">طرق الدفع</button><button data-question="فين ألاقي الأفلام؟">قسم الترفيه</button><button data-question="إزاي أتابع الطلب؟">متابعة الطلب</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form></div>
-        <p class="fine-print">المساعد الحالي دليل محلي تجريبي. تفعيل نموذج ذكاء اصطناعي حقيقي يتطلب مزوّد خدمة ومفتاحاً سرياً محفوظاً على الخادم، وليس داخل المتصفح.</p>
+        <div class="assistant-wrap"><div class="assistant-head"><div class="assistant-avatar">F<span>✦</span></div><div><strong>FLOUSY AI</strong><small><i></i> مساعد ذكي — يسلّم الحالات المعقدة لموظف بشري</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">أهلاً بيك! أنا مساعد FLOUSY الذكي. اسألني عن الخدمات أو طريقة حل المشكلة. لو المشكلة تتعلق بخصم أو استرداد أو طلب لم يصل، افتح تذكرة ليتابعها موظف الدعم.</div></div><div class="quick-questions"><button data-question="إزاي أشحن PUBG؟">شحن PUBG</button><button data-question="هل الدفع متاح في بلدي؟">طرق الدفع</button><button data-question="فين ألاقي الأفلام؟">قسم الترفيه</button><button data-question="إزاي أتابع الطلب؟">متابعة الطلب</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form></div>
+        <p class="fine-print" id="aiSupportNotice">المساعد يعمل بنموذج Gemini عند تفعيل مفتاح الخدمة. لا ترسل كلمة المرور أو OTP أو بيانات البطاقة. المساعد لا ينفّذ عمليات مالية.</p>
       </section>
 
       <section class="page" id="page-admin">
@@ -180,7 +190,10 @@
 
   <div class="modal" id="infoModal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="section-kicker">KORAX INFORMATION</span><h2 id="infoTitle">معلومات</h2></div><button class="close-btn" data-close="infoModal">×</button></div><div id="infoBody" class="info-body"></div></div>
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
+  <script src="support-client.js" defer></script>
+  <script src="ai-client.js" defer></script>
   <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
