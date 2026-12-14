@@ -8,7 +8,7 @@ const pass=m=>console.log("PASS: "+m);
 const html=read("egypt/index.html");
 const js=read("egypt/app.js");
 const manifest=JSON.parse(read("egypt/manifest.webmanifest"));
-for(const p of ["egypt/index.html","egypt/app.js","egypt/styles.css","egypt/sw.js","egypt/manifest.webmanifest","egypt/assets/flousy-eg.svg"]){if(existsSync(resolve(root,p)))pass("exists "+p);else fail("missing "+p)}
+for(const p of ["egypt/index.html","egypt/app.js","egypt/styles.css","egypt/sw.js","egypt/manifest.webmanifest","egypt/assets/tam-cash.svg"]){if(existsSync(resolve(root,p)))pass("exists "+p);else fail("missing "+p)}
 const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
 const selectors=[...js.matchAll(/\$\(['"]#([A-Za-z0-9_-]+)['"]\)/g)].map(m=>m[1]);
 const missing=[...new Set(selectors)].filter(id=>!ids.has(id));
@@ -19,4 +19,6 @@ if(!read("supabase/migrations/20261214240000_flousy_egypt_services_catalog.sql")
 if(js.includes("service_role")||js.includes("SUPABASE_SERVICE_ROLE_KEY")||js.includes("sk_live_"))fail("server secret marker in browser code");else pass("no server-only key in frontend");
 if(!js.includes("egypt_services")||!js.includes("support-api"))fail("expected Supabase catalogue/support integration missing");else pass("Supabase catalogue and support clients found");
 if(process.exitCode)process.exit(process.exitCode);
-console.log("FLOUSY Egypt smoke checks completed.");
+if(!html.includes('TAM CASH')||!html.includes('تم كاش'))fail('TAM CASH branding missing');else pass('TAM CASH branding present');
+if(!js.includes("register('./sw.js')")||!js.includes('async function loadOrders()'))fail('PWA install or account order history missing');else pass('PWA install and account order history found');
+console.log("TAM CASH Egypt smoke checks completed.");
