@@ -47,7 +47,6 @@ grant select, insert, update, delete on public.suppliers, public.supplier_offers
 grant all privileges on all tables in schema public to service_role;
 grant all privileges on all sequences in schema public to service_role;
 grant usage on schema private to service_role;
-grant execute on function private.generate_monthly_spend_reports() to service_role;
 
 -- Guard against accidental future default grants for browser roles.
 alter default privileges in schema public revoke all on tables from public, anon, authenticated;
