@@ -20,6 +20,15 @@ begin
   if not (select rowsecurity from pg_tables where schemaname='public' and tablename='inbox_messages') then
     raise exception 'Inbox messages must have RLS enabled';
   end if;
+  if not (select rowsecurity from pg_tables where schemaname='public' and tablename='security_events') then
+    raise exception 'Security events must have RLS enabled';
+  end if;
+  if has_table_privilege('authenticated', 'public.security_events', 'INSERT') then
+    raise exception 'Customers must not forge security events';
+  end if;
+  if has_table_privilege('authenticated', 'public.support_tickets', 'INSERT') then
+    raise exception 'Customers must create support tickets through the server';
+  end if;
   if not (select rowsecurity from pg_tables where schemaname='public' and tablename='monthly_spend_reports') then
     raise exception 'Monthly spend reports must have RLS enabled';
   end if;
