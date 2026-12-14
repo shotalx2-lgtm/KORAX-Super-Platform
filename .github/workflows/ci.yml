@@ -64,6 +64,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214173000_flousy_activity_and_spend.sql
       - name: Apply explicit least-privilege grants
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214183000_flousy_least_privilege_hardening.sql
+      - name: Apply support staff and security activity policies
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214190000_flousy_support_and_security_events.sql
       - name: Verify RLS, role boundaries, data isolation, and immutable wallet ledger
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/security-smoke.sql
 
