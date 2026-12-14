@@ -12,7 +12,7 @@ Last checked: 2026-12-14
 - All 33 service records have `sale_enabled=false`; all 4 payment methods have `is_enabled=false`.
 - RLS is enabled on the three Egypt catalogue/payment tables. The `anon` role was tested and can read the 33 visible catalogue rows. The client has no insert/update/delete grants on these tables.
 - The PWA client includes Supabase email/password authentication and uses the existing authenticated `support-api` Edge Function for customer tickets.
-- The Android Gradle copy task now packages the PWA assets from `egypt/` rather than the legacy root web shell.
+- Android application ID/namespace is `com.flousy.egypt`; the Android WebView opens the deployed HTTPS PWA origin so Auth and API calls use the website's origin.
 
 ## Not yet production-enabled
 
@@ -29,7 +29,7 @@ Last checked: 2026-12-14
 | Prepaid electricity NFC | No approved meter-card SDK or native NFC read/write implementation |
 | Payment methods | Catalogue only; no merchant account or enabled payment method |
 | Orders / receipts / refund | No real checkout, transaction reconciliation or fulfillment flow |
-| Android APK | Build configuration points at Egypt PWA; build artifact and on-device tests pending |
+| Android APK | FLOUSY package configured; CI build and on-device tests pending |
 | Automatic deploys | Vercel source-file deployment is live but not linked to GitHub auto-deployment |
 
 ## Service coverage currently listed
@@ -44,7 +44,7 @@ Utilities: prepaid electricity NFC, electricity bills, prepaid water card, water
 
 Other services: installments, education fees, insurance, TV subscriptions, donations, syndicates.
 
-These are catalog entries, not statements that the listed providers have approved a commercial integration with FLOUSY.
+These are catalogue entries, not statements that the listed providers have approved a commercial integration with FLOUSY.
 
 ## Security / launch gates
 
