@@ -60,6 +60,8 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap-test-db.sql
       - name: Apply KORAX schema migration to disposable PostgreSQL
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214160000_korax_core.sql
+      - name: Apply FLOUSY activity and monthly reporting tables (cron omitted in disposable CI)
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214173000_flousy_activity_and_spend.sql
       - name: Verify RLS, role boundaries, data isolation, and immutable wallet ledger
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/security-smoke.sql
 
