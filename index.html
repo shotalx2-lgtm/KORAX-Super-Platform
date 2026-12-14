@@ -159,8 +159,8 @@
 
       <section class="page" id="page-assistant">
         <div class="page-intro"><div><span class="section-kicker">KORAX SMART ASSISTANT</span><h1>مساعدك الرقمي</h1><p>اسأل عن الأقسام، اختيار منتج، أو طريقة متابعة الطلب.</p></div><div class="intro-badge">✳ <span>Assistant</span></div></div>
-        <div class="assistant-wrap"><div class="assistant-head"><div class="assistant-avatar">K<span>✦</span></div><div><strong>KORAX Assistant</strong><small><i></i> دليل مساعدة مدمج — دون اتصال بخدمة AI خارجية</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">أهلاً بيك! أنا مساعد KORAX. أقدر أشرح لك أقسام المنصة وأساعدك توصل للخدمة المناسبة. كيف أساعدك؟</div></div><div class="quick-questions"><button data-question="إزاي أشحن PUBG؟">شحن PUBG</button><button data-question="هل الدفع متاح في بلدي؟">طرق الدفع</button><button data-question="فين ألاقي الأفلام؟">قسم الترفيه</button><button data-question="إزاي أتابع الطلب؟">متابعة الطلب</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form></div>
-        <p class="fine-print">المساعد الحالي دليل محلي تجريبي. تفعيل نموذج ذكاء اصطناعي حقيقي يتطلب مزوّد خدمة ومفتاحاً سرياً محفوظاً على الخادم، وليس داخل المتصفح.</p>
+        <div class="assistant-wrap"><div class="assistant-head"><div class="assistant-avatar">F<span>✦</span></div><div><strong>FLOUSY AI</strong><small><i></i> مساعد ذكي — يسلّم الحالات المعقدة لموظف بشري</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">أهلاً بيك! أنا مساعد FLOUSY الذكي. اسألني عن الخدمات أو طريقة حل المشكلة. لو المشكلة تتعلق بخصم أو استرداد أو طلب لم يصل، افتح تذكرة ليتابعها موظف الدعم.</div></div><div class="quick-questions"><button data-question="إزاي أشحن PUBG؟">شحن PUBG</button><button data-question="هل الدفع متاح في بلدي؟">طرق الدفع</button><button data-question="فين ألاقي الأفلام؟">قسم الترفيه</button><button data-question="إزاي أتابع الطلب؟">متابعة الطلب</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form></div>
+        <p class="fine-print" id="aiSupportNotice">المساعد يعمل بنموذج Gemini عند تفعيل مفتاح الخدمة. لا ترسل كلمة المرور أو OTP أو بيانات البطاقة. المساعد لا ينفّذ عمليات مالية.</p>
       </section>
 
       <section class="page" id="page-admin">
@@ -193,6 +193,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
   <script src="support-client.js" defer></script>
+  <script src="ai-client.js" defer></script>
   <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
 </body>
 </html>
