@@ -1,7 +1,7 @@
 {
-  "name": "KORAX Super Digital Platform",
-  "short_name": "KORAX",
-  "description": "منصتك الرقمية للألعاب والخدمات والترفيه القانوني",
+  "name": "FLOUSY — Everyday Services",
+  "short_name": "FLOUSY",
+  "description": "منصتك للخدمات والمدفوعات اليومية",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
