@@ -74,7 +74,7 @@
     const email = $("supportAuthEmail").value.trim(), password = $("supportAuthPassword").value;
     if (!email || password.length < 8) { status("أدخل البريد وكلمة مرور من 8 أحرف على الأقل.", "error"); return; }
     try {
-      const { data, error } = await client.auth.signUp({ email, password, options: { data: { display_name: email.split("@")[0] } } });
+      const { data, error } = await client.auth.signUp({ email, password, options: { data: { display_name: email.split("@")[0] }, emailRedirectTo: window.location.origin } });
       if (error) throw error;
       if (data.session) await setSession(data.session);
       else status("أرسلنا رسالة تأكيد إلى بريدك. افتحها لتفعيل الحساب ثم سجّل الدخول.", "success");
