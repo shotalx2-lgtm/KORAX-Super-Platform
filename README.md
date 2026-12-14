@@ -1,67 +1,60 @@
-# KORAX Super Platform
+# FLOUSY Egypt
 
-KORAX Super Platform is an independent digital commerce platform project. It is separate from the older KORAX football application and must use its own backend/database.
+FLOUSY is an Egypt-only digital services platform for Egyptian customers, Egyptian pounds, local payment methods, game top-ups, telecom services, household bills, NFC utility cards and everyday payments. It is independent from the older KORAX football application.
 
-The repository preserves the uploaded Arabic RTL, AMOLED/limestone-green PWA and adds an initial Android application shell, a Supabase database migration, security foundations, and automated build checks.
+## Live preview
 
-## Current project state
+- **Website:** https://flousy-egypt.vercel.app/
+- **PWA source:** `egypt/index.html`, `egypt/app.js`, `egypt/styles.css`
+- **Supabase project:** `wgsbpgctdxuvyewochjp` (Frankfurt region)
+- **Android app id:** `com.flousy.egypt`
 
-This is **not yet a production store**. The existing website interface is still a static PWA. Product names/prices and entertainment entries in the current interface are illustrative. Orders, profile, reminders, and support requests saved by the current interface are local browser data. Payment, game top-up, wallet funding, and real support are not enabled.
+The Vercel production deployment reported `READY`. The Android WebView opens the same HTTPS PWA origin so Supabase Auth, network requests and the service worker use a real secure web origin. The Android wrapper is not an offline-native replacement, and NFC is not yet implemented.
 
-See [the implementation status](docs/IMPLEMENTATION-STATUS.md) for a feature-by-feature status.
+The Vercel project is not connected to GitHub auto-deployment; updates require a new deployment until the Git integration is connected.
 
-## Repository layout
+## Current verified scope
 
-- `index.html`, `styles.css`, `app.js`: existing Arabic RTL responsive web interface.
-- `manifest.webmanifest`, `sw.js`, `assets/`: PWA shell.
-- `android/`: Android WebView shell that packages the current website assets at build time.
-- `supabase/migrations/`: independent KORAX schema foundation. This source migration has **not** been applied to a hosted database.
-- `docs/PRODUCTION-ROADMAP.md`: phased production plan.
-- `docs/IMPLEMENTATION-STATUS.md`: verified current state and remaining blockers.
-- `SECURITY.md`: security requirements and secret-handling rules.
+The hosted Supabase catalogue currently contains:
+- 5 public service categories.
+- 33 visible Egyptian service entries.
+- 4 visible Egyptian payment-method entries.
+- 0 sale-enabled services and 0 enabled payment methods.
 
-## Web checks
+Anonymous database access was checked using the database's `anon` role: the 33 visible service entries can be read. RLS is enabled on all three Egypt catalogue/payment tables. Public users have read-only access; catalogue and payment status changes remain server-side only.
+
+The PWA includes Supabase email/password authentication and calls the existing authenticated support API. Supabase email confirmation and redirect settings still need the public website URL added in **Authentication → URL Configuration**:
+`https://flousy-egypt.vercel.app/**`
+
+## Important: not yet a live payment store
+
+The PWA is deployed and the database catalogue is live, but **no customer payment or supplier fulfillment is active**. The service cards explain the services and show their integration state. No checkout is exposed, no fake prices are shown, and no payment is marked successful.
+
+Before real sales:
+1. Sign reseller/service-provider agreements for each game, telecom, utility, bill, voucher, and installment service.
+2. Obtain the correct provider API credentials and technical specifications.
+3. Open and verify the merchant account for Egyptian payments (for example, Paymob, FawryPay, or Meeza acceptance through a bank/acquirer).
+4. Build signed payment webhooks, reconciliation, refunds, duplicate protection, and provider fulfillment.
+5. Add Android NFC card support only with an approved meter-card SDK/provider integration.
+6. Run end-to-end sandbox and live-low-value tests before enabling any service.
+7. Publish terms, privacy, refund/cancellation and merchant details; review Egyptian regulatory and data-protection requirements.
+
+Never put service-role, payment, supplier, or AI credentials in the frontend or this public repository. Never mark an order paid from a screenshot or customer-submitted receipt.
+
+## Useful commands
 
 Requires Node.js 22 or later:
 
 ```bash
-node --check app.js
-node --check sw.js
-node scripts/smoke-test.mjs
+node --check egypt/app.js
+node --check egypt/sw.js
+node scripts/egypt-smoke-test.mjs
 ```
 
-## Android debug build
-
-Requires JDK 17, Gradle 8.9, and Android SDK Platform 35 / Build Tools 35.0.0:
+Android debug package (requires JDK 17, Gradle 8.9, and Android SDK Platform 35):
 
 ```bash
 gradle -p android assembleDebug --no-daemon
 ```
 
-GitHub Actions runs the web checks and attempts to build a debug APK. A successful debug build is not a signed Play Store release. The APK is a WebView shell around the existing PWA, not a replacement for the backend work that remains.
-
-## Supabase setup
-
-The SQL migration is designed for a **new, dedicated KORAX project only**. Do not link this repository or run migrations against the legacy football, VPN, or any unrelated Supabase project.
-
-Before applying the migration:
-1. Create and initialize a separate KORAX Supabase project in the intended organization.
-2. Confirm its project reference is the new KORAX project.
-3. Apply the migration and run database security checks.
-4. Configure Auth redirect URLs and server-side Edge Function secrets.
-
-The migration creates catalogue, profile, order, payment, supplier routing, support, notification, coupon, reward ledger, and wallet ledger structures. It enables RLS and grants browser access only where explicitly needed. Order/payment/wallet/reward writes remain server-side. Supplier credentials, payment secrets, AI keys, and service-role keys must never be put in this public repository or browser assets.
-
-Note: Supabase projects created after the 2026 Data API exposure change require explicit grants for API access; the migration includes deliberate grants instead of relying on automatic exposure.
-
-## What must happen before real sales
-
-- Connect a dedicated Supabase project and verify Auth, RLS, role separation, and data isolation.
-- Implement and test server-side order creation, payment webhooks, reconciliation, refunds, and idempotent supplier fulfillment.
-- Obtain merchant contracts and API credentials for each payment method and launch country.
-- Obtain lawful reseller/supplier agreements for each digital product/region.
-- Replace the scripted assistant with a configured server-side AI provider.
-- Connect a genuine entertainment metadata provider and validate artwork/watch-link licensing.
-- Complete accessibility, browser, Android-device, security, privacy, terms, and regional compliance testing.
-
-Do not accept customer funds or promise fulfilment from this repository state.
+A debug APK is not a Play Store signed release. Android auth, browser/device compatibility, push notifications and NFC still require real-device testing.

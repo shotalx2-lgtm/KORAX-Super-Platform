@@ -1,65 +1,72 @@
-# KORAX — Production Roadmap
+# FLOUSY Egypt — Production Roadmap
 
-## المرحلة 1 — الواجهة وتجربة الاستخدام (موجودة في هذه الحزمة)
+## 1. Product scope
 
-- تجربة RTL متجاوبة وPWA.
-- التنقل بين أقسام الألعاب والمنتجات الرقمية والترفيه والدعم.
-- سلة ومراجعة طلبات محلية للتجربة فقط.
-- اختيار الدولة وعرض ملاحظات التوفر وطرق الدفع المستهدفة.
-- تذكيرات اشتراكات ومساعد إرشادي محلي.
+Egypt-only, Arabic-first, EGP-first platform for:
+- Game credits and gift cards.
+- Mobile balance, bundles and bill payment.
+- Home internet, landline and Wi-Fi recharge cards.
+- Electricity/water/gas prepaid cards and bills.
+- Installments, education fees, insurance, TV subscriptions, donations and syndicate payments where contracted.
 
-## المرحلة 2 — تأسيس الخادم والهوية
+The catalogue and service onboarding should be based on provider-approved availability, not copied prices or assumed API access.
 
-- إنشاء مشروع قاعدة بيانات مستقل خاص بـ KORAX؛ لا تعِد استخدام مشروع KORAX football أو مشروع VPN.
-- جداول منفصلة للمستخدمين والملفات الشخصية والمنتجات والمناطق والأسعار والسلال والطلبات ومدفوعات الطلبات ومحفظة القيود (ledger) والنقاط والتذاكر وسجل الإدارة.
-- مصادقة بريد إلكتروني/Google مع تأكيد البريد وإدارة الجلسات.
-- RLS على كل جدول مكشوف، واختبارات تؤكد أن المستخدم لا يستطيع قراءة طلب مستخدم آخر أو تعديل رصيده.
-- عدم وضع مفاتيح الخدمة أو أسرار الموردين في JavaScript الذي يصل إلى المتصفح.
+## 2. Egyptian payment collection
 
-## المرحلة 3 — الدفع متعدد الدول
+Evaluate merchant integrations with:
+- **Paymob** for eligible Egyptian cards and mobile wallets, plus any other methods shown as enabled for the merchant account.
+- **FawryPay** for supported Fawry reference-code and bill-payment paths.
+- **Meeza** e-commerce or wallet acceptance through a bank/acquirer or authorized service provider.
 
-### مصر
+Do not show a payment method as active until the merchant account, contract, technical onboarding, webhook signature, settlement and refund process have passed tests.
 
-- توثيق Paymob يذكر Vodafone Cash ضمن محافظ الهاتف المدعومة في مصر؛ تفعيلها يظل مرتبطاً بنوع حساب التاجر والتعاقد وإعدادات الحساب. راجع [توثيق Paymob لطرق الدفع](https://developers.paymob.com/paymob-docs/developers/checkout-experiences/692e3ef227393304f3d695fd/69554d7c885397a8b1dac6ed/695a1117e088a0504a0403dd).
-- لا تفترض أن دعم المحافظ يعني دعم InstaPay. الموقع الرسمي لـ InstaPay يصف التحويلات والمدفوعات للمستخدمين، لكنه لا يثبت وحده وجود واجهة تحصيل تجارة إلكترونية يمكن لأي متجر استخدامها. تحقق من مزود تحصيل تجاري معتمد ومن شروط الشبكة قبل الإعلان عن InstaPay كوسيلة دفع.
-- يمكن تقييم مزودي تحصيل يقدمون API معلناً لـ InstaPay/Vodafone Cash، لكن يجب التحقق مستقلاً من الكيان القانوني، الترخيص/التفويض، العقد، الرسوم، التسوية، أمن الويب هوك وآلية فض النزاعات قبل ربط أي مفاتيح. لا تعتمد على صفحة تسويقية وحدها.
-- لا تعتمد على لقطة شاشة التحويل أو نص يكتبه العميل كدليل دفع.
-- اعتماد Webhook موقّع أو آلية تحقق موثوقة من جهة المزود، مع رقم مرجعي فريد ومنع تكرار معالجة الإشعار.
-- لا تضع رقم محفظة شخصي أو بيانات تحويل وهمية في التطبيق.
+Do not advertise InstaPay as a generic e-commerce checkout unless an approved acquiring/payment provider supplies and authorizes a suitable merchant integration. Do not accept screenshots as payment evidence and do not use a personal wallet number.
 
-مراجع أولية للتحقق: [InstaPay الرسمي](https://www.instapay.eg/?lang=ar) و[الشركة المصرية للاستعلامات المصرفية — شبكة المدفوعات اللحظية](https://www.egyptianbanks.com/instant-payment-network/).
+## 3. Service-provider integration
 
-### الدول العربية والدولية
+Each service needs its own provider record, commercial agreement, technical integration and end-to-end test:
+- Game top-ups and gift cards.
+- Mobile top-up and bill payment.
+- Home broadband/landline and Wi-Fi vouchers.
+- Electricity, water and gas bills.
+- Prepaid NFC meter-card recharge.
+- Installments, education, insurance, TV, donations and syndicates.
 
-- اختيار مزود أو أكثر وفق البلد، العملة، نوع النشاط، متطلبات فتح حساب تاجر، ورسوم التسوية.
-- إظهار طرق الدفع المتاحة فعلياً لكل بلد فقط.
-- تخزين الأسعار بعملة مرجعية وإظهار تحويل واضح من مصدر صرف محدث، مع بيان الضرائب والرسوم عند الحاجة.
-- دعم حالات الدفع: created, pending, authorized, captured, failed, refunded, disputed.
+Sahl's public service catalogue is a reference for categories and customer flows, not an API or reseller contract. Direct access to its services must be arranged with Sahl/Egypt Pay or another approved aggregator.
 
-## المرحلة 4 — مورّدو الشحن والتنفيذ
+## 4. Order and transaction lifecycle
 
-- توقيع أو اعتماد علاقة إعادة بيع مع مورد لكل منتج/منطقة.
-- حفظ مفاتيح المورد على الخادم في مخزن أسرار.
-- تأكيد أهلية المنتج والمنطقة والـ Player ID قبل الدفع.
-- تنفيذ idempotent مع إعادة محاولة محسوبة، ومصالحة الطلبات المعلقة، وإظهار حالة دقيقة للعميل.
-- سياسة تعويض وإلغاء ونزاع واضحة قبل البيع.
+Implement server-side only:
+1. Quote the product/service and total amount from the provider.
+2. Validate the player/account/meter/service reference.
+3. Create an idempotent order and a payment intent.
+4. Initiate payment through the contracted payment gateway.
+5. Validate the provider webhook or query the provider server-to-server.
+6. Fulfill once only; store provider reference and safe response.
+7. Reconcile pending/unknown outcomes before retries.
+8. Issue a receipt, notify the user and provide a support/refund path.
 
-## المرحلة 5 — المحفظة والمكافآت
+Customer browsers must never write payment status, balances, supplier execution, refunds or order completion.
 
-- المحفظة ليست رقماً قابلاً للتعديل من المتصفح؛ استخدم سجل قيود مالي append-only، مع كل إضافة/خصم مرتبطة بسبب ومعاملة مرجعية.
-- لا تسمح بالسحب أو التحويل بين المستخدمين قبل مراجعة المتطلبات القانونية والامتثال.
-- شروط نقاط ومكافآت منشورة، وتاريخ انتهاء، ومنع إنشاء النقاط من الطلبات غير المدفوعة أو الملغاة.
+## 5. Prepaid meter NFC
 
-## المرحلة 6 — الترفيه القانوني
+A browser screen is not enough. Confirm:
+- Meter and card models supported by the utility/provider.
+- NFC reader/writer requirements and device compatibility.
+- Approved Android SDK and commercial/operational agreement.
+- Card protocol, secure key handling, receipt semantics and recovery flow.
+- User-safe handling if NFC writes are interrupted.
 
-- بيانات وصفية وصور/ملصقات من مصدر لديه حق الاستخدام أو بموجب شروط API.
-- روابط لمنصات المشاهدة الرسمية فقط.
-- لا تستضف أو تعِد بث أو تضمّن فيديو محمي بحقوق دون ترخيص مكتوب.
-- أظهر بلد التوفر وتاريخ آخر تحديث للمعلومات عندما يتوفر ذلك.
+Do not enable this service until a real compatible device test and provider certification pass.
 
-## المرحلة 7 — تشغيل وإطلاق
+## 6. Compliance and launch
 
-- اختبار أمان مستقل، واختبارات دفع sandbox، واختبارات انقطاع المورد والـ webhook والتكرار.
-- مراقبة الأخطاء والأداء، نسخ احتياطي واختبار استعادة.
-- شروط استخدام وسياسة خصوصية واسترداد ووسائل تواصل تجارية.
-- إطلاق محدود في بلد واحد ومنتجات قليلة، ثم التوسع بناءً على نجاح المصالحة وخدمة العملاء.
+Before collecting customer money, complete:
+- Egyptian company/merchant and tax requirements.
+- Provider/acquirer due diligence and contract review.
+- Consumer terms, pricing/fees, refund and complaint policy.
+- Privacy notice and data-minimization/retention rules.
+- Required regulatory/legal review for the particular activity.
+- Independent security review, sandbox tests, reconciliation tests and device QA.
+
+Launch a small set of proven services first, then expand by evidence of provider reliability and real customer support capacity.

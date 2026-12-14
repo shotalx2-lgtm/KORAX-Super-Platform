@@ -1,52 +1,69 @@
-# KORAX Super Platform — implementation status
+# FLOUSY Egypt — Implementation status
 
 Last checked: 2026-12-14
 
-## Verified in the repository
+## Verified
 
-- The uploaded ZIP was extracted to the repository root by a GitHub Actions run that completed successfully.
-- The original ZIP is retained at `KORAX-Super-Digital-Platform.zip`.
-- The existing Arabic RTL website/PWA source is retained: `index.html`, `styles.css`, `app.js`, `sw.js`, `manifest.webmanifest`, and `assets/korax-mark.svg`.
-- The current website is a static frontend. Catalogue data, prices, profile, cart, test orders, reminders, and support tickets are local/demo data stored in the browser.
-- Checkout explicitly says that payment and fulfillment are disabled. No customer money should be accepted through this build.
-- The assistant is a local keyword guide, not a connected AI model.
-- The admin page is a local preview and has no authentication or server authorization.
-- A Supabase schema foundation is being added under `supabase/migrations`. It has not been applied to any hosted database.
+- The Egypt-first Arabic RTL PWA is in `egypt/` with responsive mobile/desktop screens.
+- A production Vercel deployment for the new PWA reported `READY`: https://flousy-egypt.vercel.app/
+- The PWA uses the dedicated FLOUSY Supabase project `wgsbpgctdxuvyewochjp` and the public publishable key only.
+- Supabase migration `20261214240000_flousy_egypt_services_catalog.sql` was applied successfully.
+- The hosted database contains 5 visible categories, 33 visible services, and 4 visible payment method entries.
+- All 33 service records have `sale_enabled=false`; all 4 payment methods have `is_enabled=false`.
+- RLS is enabled on the three Egypt catalogue/payment tables. The `anon` role was tested and can read the 33 visible catalogue rows. The client has no insert/update/delete grants on these tables.
+- The PWA client includes Supabase email/password authentication and uses the existing authenticated `support-api` Edge Function for customer tickets.
+- Android application ID/namespace is `com.flousy.egypt`; the Android WebView opens the deployed HTTPS PWA origin so Auth and API calls use the website's origin.
 
-## Not yet live
+## Not yet production-enabled
 
-| Capability | Current state |
+| Capability | State |
 |---|---|
-| Website/PWA | Static frontend present; deployment and browser-level QA still required |
-| Android | Initial native WebView shell is being added; release APK/signing and device QA remain |
-| Backend/database | Migration source only; no KORAX-specific hosted Supabase project is connected |
-| Auth and roles | Not connected; browser profile is local only |
-| Orders and order tracking | Local test records only |
-| Wallet and rewards | No real balances; database design uses append-only ledgers |
-| Payments | No merchant account/API/webhook integration |
-| Game top-ups / gift cards | No live supplier integration or fulfillment |
-| Admin | Unprotected preview only until backend auth/RLS/admin flows are deployed |
-| Support | Local ticket capture only |
-| AI assistant | Local scripted help only; no AI provider configured |
-| Film/series data | Static text catalogue and legal search-out links; no licensed metadata feed |
+| PWA website | Deployed to Vercel; browser/device QA still required |
+| Catalogue | Live read-only Egypt service catalogue (33 entries) |
+| Customer Auth | Frontend wired to Supabase Auth; confirm public redirect URL allowlist and test email confirmation |
+| Support tickets | Existing authenticated Edge Function is called from the PWA; verify account/email flow and staff UI |
+| Game top-ups | No supplier contract or fulfillment credentials |
+| Mobile recharge and bills | No telecom aggregator/provider API credentials |
+| Home internet / Wi-Fi vouchers | No provider API or code inventory integration |
+| Electricity / water / gas | No bill-payment provider integration |
+| Prepaid electricity NFC | No approved meter-card SDK or native NFC read/write implementation |
+| Payment methods | Catalogue only; no merchant account or enabled payment method |
+| Orders / receipts / refund | No real checkout, transaction reconciliation or fulfillment flow |
+| Android APK | FLOUSY package configured; CI build and on-device tests pending |
+| Automatic deploys | Vercel source-file deployment is live but not linked to GitHub auto-deployment |
 
-## Security rules for production
+## Service coverage currently listed
 
-- Never put service-role, payment, supplier, or AI secrets in browser code or the public GitHub repository.
-- Customers must not be able to write order/payment states, wallet balances, rewards, supplier execution, or admin roles from the browser.
-- Payment state must be verified from a provider webhook or server-to-server status request.
-- Supplier calls must be idempotent and reconciled; ambiguous supplier responses must not trigger blind duplicate fulfillment.
-- Activate each country/product/payment method only after contractual, regional, and end-to-end verification.
-- No old Supabase project is used by this schema source.
+Games: PUBG Mobile UC, Free Fire Diamonds, Mobile Legends, Roblox, PlayStation, Xbox, Steam, FC Points, Fortnite, Valorant.
 
-## External setup still required
+Mobile: Vodafone Egypt, Orange Egypt, e& Egypt, WE Mobile, mobile bill payment.
 
-1. Choose the Supabase organization for a new, separate KORAX project and review the quoted cost.
-2. Create and initialize the new project; only then apply and test the migration there.
-3. Configure authentication providers and redirect URLs.
-4. Add merchant accounts and credentials for payment collection after legal/provider verification.
-5. Contract approved suppliers for each product, region, and fulfillment method.
-6. Provide an approved AI provider key if a real AI assistant is required.
-7. Set a production domain, terms, privacy, returns, and country-specific business/compliance information.
+Internet: WE Home Internet, Vodafone Home DSL, Orange Home Internet, e& Home Internet, Wi-Fi/internet recharge cards, WE landline.
 
-This status file is deliberately conservative: a file or UI control is not considered a working production feature until the backend integration and relevant tests have passed.
+Utilities: prepaid electricity NFC, electricity bills, prepaid water card, water bills, gas bills, gas NFC.
+
+Other services: installments, education fees, insurance, TV subscriptions, donations, syndicates.
+
+These are catalogue entries, not statements that the listed providers have approved a commercial integration with FLOUSY.
+
+## Security / launch gates
+
+- No secrets in browser JavaScript.
+- Catalogue tables use RLS and public read-only policies.
+- Service sale flags remain false until each provider and payment path is contractually and technically activated.
+- Payment status must come from a signed provider webhook or server-to-server verification.
+- Provider calls must use idempotency keys and a reconciliation process.
+- No NFC card transaction can be claimed successful until the Android native/SDK flow and provider acknowledgment are complete.
+- Complete Egyptian legal, consumer, data-protection, tax and merchant-account reviews before real customer funds are accepted.
+
+## External work still required
+
+1. Add `https://flousy-egypt.vercel.app/**` to Supabase Auth Redirect URLs and set the appropriate Site URL.
+2. Contract game top-up and Egyptian bill-payment aggregators.
+3. Open a merchant account with a payment gateway/acquirer for the selected domestic payment methods.
+4. Obtain the supplier, utility, and NFC integration specifications/credentials.
+5. Implement server-side price quote, order creation, payment initiation, webhook validation, fulfillment, reversals/refunds, and customer receipts.
+6. Test with sandbox transactions and real supported Android devices.
+7. Deploy future repository changes through an authenticated GitHub↔Vercel integration or explicit redeployment.
+
+A user interface, database row, or debug build is not a production transaction. Do not accept funds or promise service fulfillment until the end-to-end provider tests pass.

@@ -1,19 +1,19 @@
-package com.korax.platform;
+package com.flousy.egypt;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.webkit.SafeBrowsingResponse;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.webkit.WebChromeClient;
 import android.widget.Toast;
 
 public final class MainActivity extends Activity {
+    private static final String APP_HOST = "flousy-egypt.vercel.app";
     private WebView webView;
 
     @Override
@@ -25,8 +25,6 @@ public final class MainActivity extends Activity {
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(true);
-        settings.setAllowContentAccess(true);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -48,15 +46,21 @@ public final class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl("file:///android_asset/www/index.html");
+        // Load the HTTPS PWA origin so Supabase Auth, API CORS and the PWA
+        // service worker use the same trusted origin as the website.
+        webView.loadUrl("https://" + APP_HOST + "/");
     }
 
     private boolean routeUrl(Uri uri) {
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
-        if ("file".equals(scheme) || "about".equals(scheme) || "data".equals(scheme)) {
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+
+        if (("https".equals(scheme) || "http".equals(scheme)) && APP_HOST.equals(host)) {
             return false;
         }
-        if ("https".equals(scheme) || "http".equals(scheme)) {
+
+        if ("https".equals(scheme) || "http".equals(scheme)
+                || "tel".equals(scheme) || "mailto".equals(scheme)) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));
             } catch (Exception ignored) {
@@ -80,7 +84,6 @@ public final class MainActivity extends Activity {
     protected void onDestroy() {
         if (webView != null) {
             webView.stopLoading();
-            webView.loadUrl("about:blank");
             webView.destroy();
             webView = null;
         }

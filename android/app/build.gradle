@@ -2,41 +2,20 @@ plugins {
     id "com.android.application"
 }
 
-def webRoot = rootProject.projectDir.parentFile
-
 android {
-    namespace "com.korax.platform"
+    namespace "com.flousy.egypt"
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.korax.platform"
+        applicationId "com.flousy.egypt"
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName "0.1.0"
-    }
-
-    sourceSets {
-        main.assets.srcDir(layout.buildDirectory.dir("generated/webAssets"))
+        versionCode 2
+        versionName "2.0.0"
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-}
-
-tasks.register("copyWebAssets", Copy) {
-    from(webRoot) {
-        include "index.html", "app.js", "styles.css", "sw.js", "manifest.webmanifest"
-        into "www"
-    }
-    from(new File(webRoot, "assets")) {
-        into "www/assets"
-    }
-    into(layout.buildDirectory.dir("generated/webAssets"))
-}
-
-tasks.named("preBuild").configure {
-    dependsOn("copyWebAssets")
 }
