@@ -448,6 +448,27 @@ for select to authenticated using (is_active and starts_at <= now() and (ends_at
 create policy "entertainment_active_read" on public.entertainment_titles
 for select to anon, authenticated using (is_active);
 
+-- Catalog changes are allowed only to an authenticated account whose role
+-- was granted by a trusted server/database administrator.
+create policy "countries_admin_manage" on public.countries
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "currencies_admin_manage" on public.currencies
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "categories_admin_manage" on public.categories
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "products_admin_manage" on public.products
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "variants_admin_manage" on public.product_variants
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "prices_admin_manage" on public.product_prices
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "payment_methods_admin_manage" on public.payment_methods
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "coupons_admin_manage" on public.coupons
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy "entertainment_admin_manage" on public.entertainment_titles
+for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+
 create policy "suppliers_admin_only" on public.suppliers
 for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy "supplier_offers_admin_only" on public.supplier_offers
@@ -495,6 +516,9 @@ grant select on public.countries, public.currencies, public.categories, public.p
   public.product_variants, public.product_prices, public.payment_methods,
   public.entertainment_titles to anon, authenticated;
 grant select on public.coupons to authenticated;
+grant insert, update, delete on public.countries, public.currencies, public.categories,
+  public.products, public.product_variants, public.product_prices, public.payment_methods,
+  public.coupons, public.entertainment_titles to authenticated;
 
 grant select on public.profiles, public.orders, public.order_items,
   public.payment_transactions, public.wallet_ledger, public.reward_ledger,
