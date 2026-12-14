@@ -1,17 +1,17 @@
 # FLOUSY Egypt
 
-FLOUSY is an Egypt-only digital services platform. It focuses on Egyptian customers, Egyptian pounds, local payment methods, game top-ups, telecom services, household bills, NFC utility cards, and other everyday payments.
-
-It is independent from the older KORAX football application. The Egypt-first PWA lives in `egypt/`.
+FLOUSY is an Egypt-only digital services platform for Egyptian customers, Egyptian pounds, local payment methods, game top-ups, telecom services, household bills, NFC utility cards and everyday payments. It is independent from the older KORAX football application.
 
 ## Live preview
 
 - **Website:** https://flousy-egypt.vercel.app/
 - **PWA source:** `egypt/index.html`, `egypt/app.js`, `egypt/styles.css`
 - **Supabase project:** `wgsbpgctdxuvyewochjp` (Frankfurt region)
-- **Android shell:** `android/` packages the Egypt PWA from `egypt/`
+- **Android app id:** `com.flousy.egypt`
 
-The Vercel production deployment was created from the PWA source files and reported `READY`. The Vercel project is not connected to GitHub auto-deployment yet; code changes require a new deployment until the Git integration is connected.
+The Vercel production deployment reported `READY`. The Android WebView opens the same HTTPS PWA origin so Supabase Auth, network requests and the service worker use a real secure web origin. The Android wrapper is not an offline-native replacement, and NFC is not yet implemented.
+
+The Vercel project is not connected to GitHub auto-deployment; updates require a new deployment until the Git integration is connected.
 
 ## Current verified scope
 
@@ -19,11 +19,11 @@ The hosted Supabase catalogue currently contains:
 - 5 public service categories.
 - 33 visible Egyptian service entries.
 - 4 visible Egyptian payment-method entries.
-- 0 sale-enabled services and 0 enabled payment methods by default.
+- 0 sale-enabled services and 0 enabled payment methods.
 
 Anonymous database access was checked using the database's `anon` role: the 33 visible service entries can be read. RLS is enabled on all three Egypt catalogue/payment tables. Public users have read-only access; catalogue and payment status changes remain server-side only.
 
-The PWA connects to Supabase Auth and the existing authenticated support API. Supabase email confirmation and redirect settings still need the public website URL added in **Authentication → URL Configuration**:
+The PWA includes Supabase email/password authentication and calls the existing authenticated support API. Supabase email confirmation and redirect settings still need the public website URL added in **Authentication → URL Configuration**:
 `https://flousy-egypt.vercel.app/**`
 
 ## Important: not yet a live payment store
@@ -57,4 +57,4 @@ Android debug package (requires JDK 17, Gradle 8.9, and Android SDK Platform 35)
 gradle -p android assembleDebug --no-daemon
 ```
 
-A debug APK is not a Play Store signed release. Android NFC and browser/device compatibility still require real-device testing.
+A debug APK is not a Play Store signed release. Android auth, browser/device compatibility, push notifications and NFC still require real-device testing.
