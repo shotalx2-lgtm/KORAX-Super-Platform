@@ -11,11 +11,32 @@ begin
   select count(*) into unprotected_count
   from pg_tables where schemaname = 'public' and not rowsecurity;
 
-  if public_table_count < 20 then
+  if public_table_count < 25 then
     raise exception 'Expected core commerce tables; found %', public_table_count;
   end if;
   if unprotected_count <> 0 then
     raise exception 'Found % public tables without RLS', unprotected_count;
+  end if;
+  if not (select rowsecurity from pg_tables where schemaname='public' and tablename='inbox_messages') then
+    raise exception 'Inbox messages must have RLS enabled';
+  end if;
+  if not (select rowsecurity from pg_tables where schemaname='public' and tablename='monthly_spend_reports') then
+    raise exception 'Monthly spend reports must have RLS enabled';
+  end if;
+  if has_table_privilege('anon', 'public.spend_events', 'SELECT') then
+    raise exception 'Anonymous role must not read spend events';
+  end if;
+  if has_table_privilege('authenticated', 'public.spend_events', 'INSERT') then
+    raise exception 'Customer role must not create spend events';
+  end if;
+  if has_table_privilege('authenticated', 'public.monthly_spend_reports', 'INSERT') then
+    raise exception 'Customer role must not forge monthly reports';
+  end if;
+  if has_table_privilege('authenticated', 'public.inbox_messages', 'INSERT') then
+    raise exception 'Customer role must not forge system inbox messages';
+  end if;
+  if has_column_privilege('authenticated', 'public.profiles', 'role', 'UPDATE') then
+    raise exception 'Customer role must not edit account role';
   end if;
   if has_table_privilege('anon', 'public.wallet_ledger', 'SELECT') then
     raise exception 'Anonymous role must not read wallet ledger';
