@@ -30,7 +30,7 @@ grant select on public.profiles, public.orders, public.order_items,
 -- A customer may edit only non-privileged profile fields. Role is never client-editable.
 revoke update on public.profiles from authenticated;
 revoke update (role) on public.profiles from public, anon, authenticated;
-grant update (display_name, avatar_url, country_code, locale, timezone)
+grant update (display_name, avatar_url, country_code, locale)
   on public.profiles to authenticated;
 
 -- Preferences are owned by the caller and may be changed by that caller only.
