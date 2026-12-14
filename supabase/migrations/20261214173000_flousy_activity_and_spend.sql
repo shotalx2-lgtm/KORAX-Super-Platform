@@ -59,10 +59,7 @@ using (user_id = (select auth.uid()) or (select private.is_admin()));
 create policy "inbox_messages_update_own_read_state" on public.inbox_messages
 for update to authenticated
 using (user_id = (select auth.uid()))
-with check (
-  user_id = (select auth.uid())
-  and message_type = (select message_type from public.inbox_messages old where old.id = id)
-);
+with check (user_id = (select auth.uid()));
 grant select on public.inbox_messages to authenticated;
 grant update (read_at, archived_at) on public.inbox_messages to authenticated;
 grant all privileges on public.inbox_messages to service_role;
