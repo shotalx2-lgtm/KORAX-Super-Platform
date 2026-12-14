@@ -4,6 +4,7 @@ create extension if not exists pg_cron with schema pg_catalog;
 alter table public.profiles
   add column if not exists timezone text not null default 'Africa/Cairo';
 grant update (timezone) on public.profiles to authenticated;
+grant update (timezone) on public.profiles to authenticated;
 
 create or replace function private.create_default_notification_preferences()
 returns trigger language plpgsql security definer set search_path = ''
