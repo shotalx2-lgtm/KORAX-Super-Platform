@@ -1,0 +1,13 @@
+{
+  "name": "KORAX Super Digital Platform",
+  "short_name": "KORAX",
+  "description": "منصتك الرقمية للألعاب والخدمات والترفيه القانوني",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080a08",
+  "theme_color": "#080a08",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [{"src":"assets/korax-mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

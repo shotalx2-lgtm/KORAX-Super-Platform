@@ -1,0 +1,55 @@
+{
+  "archive": "KORAX-Super-Digital-Platform.zip",
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 803,
+      "sha256": "86ca094784ffabaeb635490fee882c4dcc8bcb95f029b3d4d37bb8f3c4a58444"
+    },
+    {
+      "path": "index.html",
+      "size": 30095,
+      "sha256": "9a2829a49599c3dd03c70c1573c009d0e617fe38a6b539177ee555edfed477a2"
+    },
+    {
+      "path": "styles.css",
+      "size": 40028,
+      "sha256": "5d8e263a041e5f1eef43d83e31811fac17dd0b607252baef57f1d0f4b50ae472"
+    },
+    {
+      "path": "docs/PRODUCTION-ROADMAP.md",
+      "size": 6296,
+      "sha256": "27360559b20d57583b8dd487a916cf42c71c8c0d02e9eaa5c7a6b05706990a7f"
+    },
+    {
+      "path": "assets/korax-mark.svg",
+      "size": 271,
+      "sha256": "de5465586222419d2129e0108a939a2aa6f5ca54e362a9ecee8524292146978f"
+    },
+    {
+      "path": "SECURITY.md",
+      "size": 1469,
+      "sha256": "8e643375e23624bcd785a80867d7b10c953a96c2ff93b92bff5df176077b0964"
+    },
+    {
+      "path": "sw.js",
+      "size": 869,
+      "sha256": "a2621592dd3edb5892acf5851cc14f391b2c754e565a4d5d1ccd0197039c83b1"
+    },
+    {
+      "path": "app.js",
+      "size": 27968,
+      "sha256": "5e25f7f595adcf670c23b7288bc1927c4e160d95e92bc57cc09db44d3859309e"
+    },
+    {
+      "path": "README.md",
+      "size": 5211,
+      "sha256": "d6b65d3826111c65c47fac965b1ff570d46808b230e3e7556a4b818a120bfae3"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "size": 448,
+      "sha256": "658d368557910e92463f9381af292f585699029383cbacffb3b612706dc8c961"
+    }
+  ]
+}

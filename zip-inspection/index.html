@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a08">
+  <meta name="description" content="KORAX — وجهتك الرقمية للألعاب والبطاقات والاشتراكات والترفيه القانوني.">
+  <title>KORAX — منصتك الرقمية</title>
+  <link rel="icon" href="assets/korax-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="KORAX home"><span class="brand-mark">K<span>X</span></span><span class="brand-name">KORAX<small>SUPER DIGITAL</small></span></a>
+    <div class="top-search"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="ابحث عن لعبة، بطاقة، اشتراك أو فيلم..." autocomplete="off"><kbd>⌕</kbd></div>
+    <div class="top-actions">
+      <button class="icon-btn region-btn" id="regionBtn" title="الدولة والعملة"><span>🌍</span><span id="regionShort">مصر</span></button>
+      <button class="icon-btn" id="langBtn" title="Change language">EN</button>
+      <button class="icon-btn notification-btn" id="notificationsBtn" title="الإشعارات">♧<i></i></button>
+      <button class="profile-btn" id="profileBtn"><span class="avatar">K</span><span class="profile-label">حسابي</span></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-page="home"><span>⌂</span>الرئيسية</button>
+        <button class="nav-item" data-page="topup"><span>◈</span>شحن الألعاب</button>
+        <button class="nav-item" data-page="digital"><span>▣</span>المتجر الرقمي</button>
+        <button class="nav-item" data-page="social"><span>◎</span>السوشيال ميديا</button>
+        <button class="nav-item" data-page="entertainment"><span>▷</span>الأفلام والمسلسلات</button>
+        <button class="nav-item" data-page="subscriptions"><span>✧</span>الاشتراكات</button>
+      </nav>
+      <div class="side-label side-label-spaced">مساحتك</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-page="wallet"><span>▤</span>المحفظة</button>
+        <button class="nav-item" data-page="orders"><span>◷</span>طلباتي</button>
+        <button class="nav-item" data-page="rewards"><span>♜</span>المكافآت</button>
+        <button class="nav-item" data-page="support"><span>☏</span>الدعم الفني</button>
+        <button class="nav-item" data-page="assistant"><span>✳</span>مساعد KORAX <b class="new-pill">AI</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="secure-note"><span class="secure-icon">✓</span><div><strong>تجربة آمنة</strong><small>لا نطلب كلمة مرور لعبتك</small></div></div>
+        <button class="nav-item admin-link" data-page="admin"><span>⚙</span>لوحة الإدارة <small>معاينة</small></button>
+        <div class="sidebar-version">KORAX Platform <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+      <section class="page active" id="page-home">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> عالمك الرقمي في مكان واحد</div>
+            <h1>كل اللي بتحبه،<br><em>أقرب ليك.</em></h1>
+            <p>اشحن ألعابك، اكتشف خدمات رقمية، وتعرّف على أعمال ترفيهية وروابط مشاهدتها الرسمية — بتجربة واحدة سهلة.</p>
+            <div class="hero-buttons"><button class="btn btn-primary" data-go="topup">اكتشف المتجر <span>←</span></button><button class="btn btn-glass" data-go="entertainment">استكشف الترفيه <span>↗</span></button></div>
+            <div class="hero-proof"><span>✦</span> واجهة موحدة <i></i><span>⌁</span> تجربة متعددة الدول <i></i><span>✓</span> شفافية في الطلبات</div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core"><span>K</span><b>X</b></div><div class="float-card float-game"><span class="float-symbol">🎮</span><div><strong>Gaming</strong><small>Top up</small></div></div><div class="float-card float-play"><span class="float-symbol">▶</span><div><strong>Entertainment</strong><small>Discover</small></div></div><div class="float-card float-safe"><span class="float-symbol">✦</span><div><strong>One platform</strong><small>Many possibilities</small></div></div></div>
+          <div class="hero-glow"></div>
+        </div>
+
+        <div class="trust-strip"><div><span class="trust-icon">⌁</span><span><strong>خيارات تناسب بلدك</strong><small>طرق الدفع تختلف حسب الدولة</small></span></div><div><span class="trust-icon">◇</span><span><strong>طلب واضح</strong><small>تابع حالة كل طلب</small></span></div><div><span class="trust-icon">♧</span><span><strong>مساعدة عند الحاجة</strong><small>مركز دعم موحد</small></span></div></div>
+
+        <div class="section-heading"><div><span class="section-kicker">اختار وجهتك</span><h2>كل الخدمات في مكان واحد</h2></div><span class="section-note">تجربة بسيطة من أول نقرة</span></div>
+        <div class="category-grid">
+          <button class="category-card cat-games" data-go="topup"><span class="cat-icon">🎮</span><span><strong>شحن الألعاب</strong><small>PUBG · Free Fire · وأكثر</small></span><b>↗</b></button>
+          <button class="category-card cat-cards" data-go="digital"><span class="cat-icon">▣</span><span><strong>بطاقات رقمية</strong><small>Gift Cards · Wallets</small></span><b>↗</b></button>
+          <button class="category-card cat-social" data-go="social"><span class="cat-icon">◎</span><span><strong>خدمات السوشيال</strong><small>ترويج رسمي وصناعة محتوى</small></span><b>↗</b></button>
+          <button class="category-card cat-movies" data-go="entertainment"><span class="cat-icon">▶</span><span><strong>ترفيه ومشاهدة</strong><small>اكتشف أين تشاهد قانونياً</small></span><b>↗</b></button>
+        </div>
+
+        <div class="section-heading section-gap"><div><span class="section-kicker">اختيارات مميزة</span><h2>الأكثر طلباً</h2></div><button class="text-link" data-go="topup">عرض كل المنتجات ←</button></div>
+        <div class="product-grid" id="featuredProducts"></div>
+
+        <div class="split-panels section-gap">
+          <div class="wallet-panel"><div class="panel-top"><span class="panel-icon">▤</span><span class="soft-label">محفظة KORAX</span><span class="panel-arrow">↗</span></div><small>رصيدك الحالي</small><div class="wallet-amount"><strong id="homeWallet">0.00</strong><span id="homeCurrency">EGP</span></div><div class="wallet-foot"><span>الرصيد الحقيقي غير مفعّل بعد</span><button data-go="wallet">تفاصيل المحفظة</button></div><div class="wallet-lines"></div></div>
+          <div class="rewards-panel"><div class="panel-top"><span class="panel-icon">✧</span><span class="soft-label">KORAX Rewards</span><span class="panel-arrow">↗</span></div><h3>كل تجربة تقرّبك من مكافأة.</h3><p>تابع نقاطك واكتشف العروض والكوبونات المتاحة عند إطلاق البرنامج.</p><button class="btn btn-dark" data-go="rewards">اكتشف المكافآت <span>←</span></button><div class="reward-star">✦</div></div>
+        </div>
+
+        <div class="section-heading section-gap"><div><span class="section-kicker">شاهد واكتشف</span><h2>عالم الترفيه</h2></div><button class="text-link" data-go="entertainment">كل الأعمال ←</button></div>
+        <div class="entertainment-row" id="homeEntertainment"></div>
+      </section>
+
+      <section class="page" id="page-topup">
+        <div class="page-intro"><div><span class="section-kicker">GAMING STORE</span><h1>اشحن لعبتك المفضلة</h1><p>اختار اللعبة والباقة، وراجع بلدك قبل إرسال الطلب.</p></div><div class="intro-badge">🎮 <span>عالم الألعاب</span></div></div>
+        <div class="notice-bar"><span>ⓘ</span><div><strong>تنويه مهم</strong><small>العناصر والأسعار المعروضة بيانات توضيحية. الشحن الفعلي يتطلب ربط مورّد معتمد لكل لعبة ودولة.</small></div></div>
+        <div class="filter-bar"><div class="filter-chips" id="gameFilters"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="pubg">PUBG</button><button class="filter-chip" data-filter="freefire">Free Fire</button><button class="filter-chip" data-filter="football">كرة القدم</button><button class="filter-chip" data-filter="other">ألعاب أخرى</button></div><select id="sortProducts" aria-label="ترتيب المنتجات"><option value="popular">الأكثر شيوعاً</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option></select></div>
+        <div class="product-grid product-grid-large" id="gameProducts"></div>
+      </section>
+
+      <section class="page" id="page-digital">
+        <div class="page-intro"><div><span class="section-kicker">DIGITAL MARKET</span><h1>متجرك الرقمي</h1><p>بطاقات هدايا وخدمات رقمية من مصادر مرخّصة ومعتمدة.</p></div><div class="intro-badge">▣ <span>Digital goods</span></div></div>
+        <div class="notice-bar"><span>ⓘ</span><div><strong>التوفر حسب المنطقة</strong><small>بعض البطاقات مرتبطة بدولة أو متجر محدد. تحقق من المنطقة قبل الشراء.</small></div></div>
+        <div class="filter-chips standalone" id="digitalFilters"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="gift">بطاقات هدايا</button><button class="filter-chip" data-filter="gaming">محافظ ألعاب</button><button class="filter-chip" data-filter="apps">تطبيقات</button></div>
+        <div class="product-grid product-grid-large" id="digitalProducts"></div>
+      </section>
+
+      <section class="page" id="page-social">
+        <div class="page-intro"><div><span class="section-kicker">CREATOR HUB</span><h1>خلّي محتواك يوصل</h1><p>أدوات وحملات ترويج رسمية تساعد المبدعين والعلامات التجارية.</p></div><div class="intro-badge">◎ <span>Creator tools</span></div></div>
+        <div class="social-hero"><div><span class="eyebrow">نمو حقيقي ومستدام</span><h2>اصنع حضورك<br><em>بطريقتك.</em></h2><p>اكتشف أدوات تنظيم المحتوى وإعداد حملات إعلانية عبر القنوات الرسمية. لا نبيع متابعين أو مشاهدات وهمية.</p><button class="btn btn-primary" data-action="social-request">اطلب استشارة ترويج <span>←</span></button></div><div class="social-orb">◎<span>✦</span></div></div>
+        <div class="feature-grid"><article class="feature-card"><span class="feature-icon">▶</span><h3>حملات TikTok</h3><p>إرشاد لإعداد حملات ترويج عبر أدوات الإعلان الرسمية وبحسب أهلية الحساب والمنطقة.</p><button class="text-link" data-action="social-request">التفاصيل ←</button></article><article class="feature-card"><span class="feature-icon">▧</span><h3>إدارة المحتوى</h3><p>تقويم نشر، أفكار، وتحسين وصف الفيديو والوسوم بما يناسب جمهورك.</p><button class="text-link" data-go="assistant">جرّب المساعد ←</button></article><article class="feature-card"><span class="feature-icon">◉</span><h3>تحليل الأداء</h3><p>قائمة متابعة لمؤشرات الأداء التي توفرها المنصات رسمياً.</p><button class="text-link" data-action="social-request">اعرف أكثر ←</button></article></div>
+      </section>
+
+      <section class="page" id="page-entertainment">
+        <div class="page-intro"><div><span class="section-kicker">LEGAL ENTERTAINMENT</span><h1>ليلتك تبدأ من هنا</h1><p>اكتشف أفلاماً ومسلسلات واعرف المنصات الرسمية التي تعرضها في بلدك.</p></div><div class="intro-badge">▶ <span>Watch legally</span></div></div>
+        <div class="entertainment-banner"><div><span class="eyebrow">اكتشف حكايتك القادمة</span><h2>قصة جديدة<br><em>كل يوم.</em></h2><p>قوائم مختارة، تصنيفات متنوعة، وروابط للبحث عن المشاهدة القانونية.</p></div><div class="banner-symbol">K<span>X</span></div></div>
+        <div class="filter-bar"><div class="filter-chips" id="movieFilters"><button class="filter-chip selected" data-filter="all">الكل</button><button class="filter-chip" data-filter="movie">أفلام</button><button class="filter-chip" data-filter="series">مسلسلات</button><button class="filter-chip" data-filter="turkish">تركي</button><button class="filter-chip" data-filter="anime">أنمي</button></div><input class="inline-search" id="movieSearch" type="search" placeholder="ابحث عن عمل..."></div>
+        <div class="movie-grid" id="movieGrid"></div>
+        <p class="fine-print">KORAX لا يستضيف أو يوزّع ملفات الأفلام والمسلسلات. زر «أين أشاهده؟» يفتح خدمة بحث خارجية لتحديد المنصات المتاحة، وقد يختلف التوفر حسب البلد والحقوق.</p>
+      </section>
+
+      <section class="page" id="page-subscriptions">
+        <div class="page-intro"><div><span class="section-kicker">SUBSCRIPTION CENTER</span><h1>اشتراكاتك تحت السيطرة</h1><p>اكتشف الخدمات، ونظّم مواعيد التجديد في مكان واحد.</p></div><div class="intro-badge">✧ <span>Subscriptions</span></div></div>
+        <div class="subscription-summary"><div><small>اشتراكات مسجلة</small><strong id="subscriptionCount">0</strong></div><div><small>تجديدات قادمة</small><strong>—</strong></div><div><small>إدارة التجديد التلقائي</small><strong>لاحقاً</strong></div></div>
+        <div class="notice-bar"><span>ⓘ</span><div><strong>إدارة الاشتراكات</strong><small>هذه النسخة لا تبيع اشتراكات ولا تجدّدها تلقائياً. أضف الاشتراكات التي تريد تذكّر مواعيدها.</small></div></div>
+        <div class="subscription-list" id="subscriptionList"></div>
+        <button class="btn btn-primary" data-action="add-subscription">＋ أضف اشتراكاً للتذكير</button>
+      </section>
+
+      <section class="page" id="page-wallet">
+        <div class="page-intro"><div><span class="section-kicker">YOUR WALLET</span><h1>محفظة KORAX</h1><p>تابع سجل العمليات وأرصدة المكافآت من مكان واحد.</p></div><div class="intro-badge">▤ <span>My wallet</span></div></div>
+        <div class="wallet-large"><div><span class="soft-label">الرصيد المتاح</span><div class="wallet-amount"><strong>0.00</strong><span id="walletCurrency">EGP</span></div><small>المحفظة غير مفعّلة مالياً في هذه النسخة.</small></div><div class="wallet-large-mark">K<span>X</span></div></div>
+        <div class="notice-bar"><span>⚠</span><div><strong>لا توجد أموال محفوظة</strong><small>الرصيد الظاهر صفر. لا ترسل أموالاً إلى أي رقم أو حساب غير معلن داخل بوابة دفع رسمية موثّقة.</small></div></div>
+        <div class="section-heading"><div><span class="section-kicker">ACTIVITY</span><h2>آخر العمليات</h2></div></div>
+        <div class="empty-state"><span>▤</span><strong>لا توجد عمليات بعد</strong><small>عندما تتوفر خدمات حقيقية، سيظهر سجل معاملاتك هنا.</small></div>
+      </section>
+
+      <section class="page" id="page-orders">
+        <div class="page-intro"><div><span class="section-kicker">ORDER CENTER</span><h1>طلباتي</h1><p>كل طلباتك وحالاتها في مكان واحد.</p></div><div class="intro-badge">◷ <span>Track orders</span></div></div>
+        <div class="order-tabs"><button class="filter-chip selected" data-orderfilter="all">كل الطلبات</button><button class="filter-chip" data-orderfilter="pending">قيد المراجعة</button><button class="filter-chip" data-orderfilter="complete">مكتملة</button></div>
+        <div id="ordersList"></div>
+      </section>
+
+      <section class="page" id="page-rewards">
+        <div class="page-intro"><div><span class="section-kicker">KORAX REWARDS</span><h1>المكافآت تبدأ معاك</h1><p>تابع نقاطك وعروضك في برنامج الولاء.</p></div><div class="intro-badge">✧ <span>Rewards club</span></div></div>
+        <div class="rewards-hero"><div><small>رصيد نقاطك</small><strong>0 <span>نقطة</span></strong><p>سيتم احتساب النقاط وفق شروط برنامج المكافآت عند إطلاقه.</p></div><div class="rewards-medal">✦</div></div>
+        <div class="feature-grid"><article class="feature-card"><span class="feature-icon">♧</span><h3>مكافأة الترحيب</h3><p>عرض ترحيبي سيُعلن عنه عند الإطلاق الرسمي.</p></article><article class="feature-card"><span class="feature-icon">♜</span><h3>مكافآت النشاط</h3><p>نقاط وفق عمليات مؤهلة وشروط واضحة.</p></article><article class="feature-card"><span class="feature-icon">◇</span><h3>كوبونات وعروض</h3><p>خصومات عند توفر الحملات والشركاء.</p></article></div>
+      </section>
+
+      <section class="page" id="page-support">
+        <div class="page-intro"><div><span class="section-kicker">WE ARE HERE</span><h1>كيف نقدر نساعدك؟</h1><p>اكتب استفسارك وسجّل تذكرة دعم على هذا الجهاز.</p></div><div class="intro-badge">☏ <span>Support center</span></div></div>
+        <div class="support-layout"><form class="support-form" id="supportForm"><h2>افتح تذكرة جديدة</h2><label>نوع الطلب<select id="supportTopic"><option>استفسار عام</option><option>طلب شحن</option><option>مشكلة في الحساب</option><option>اقتراح أو شكوى</option></select></label><label>عنوان المشكلة<input id="supportTitle" required maxlength="90" placeholder="اكتب عنواناً مختصراً"></label><label>التفاصيل<textarea id="supportMessage" required rows="5" maxlength="1000" placeholder="اشرح لنا ما حدث..."></textarea></label><button class="btn btn-primary" type="submit">إرسال التذكرة <span>←</span></button><small class="form-hint">تُحفظ التذكرة محلياً في هذا المتصفح فقط، ولا تصل لفريق دعم حقيقي قبل ربط الخادم.</small></form><div class="support-aside"><span class="support-big-icon">✳</span><h3>مساعدة بدون تعقيد</h3><p>احتفظ برقم الطلب ولا تشارك كلمة مرور اللعبة أو بيانات البطاقة البنكية مع أي شخص.</p><div class="support-chip">متوسط الاستجابة: يحدد عند الإطلاق</div></div></div>
+        <div class="section-heading section-gap"><div><span class="section-kicker">YOUR TICKETS</span><h2>تذاكري</h2></div></div><div id="ticketsList"></div>
+      </section>
+
+      <section class="page" id="page-assistant">
+        <div class="page-intro"><div><span class="section-kicker">KORAX SMART ASSISTANT</span><h1>مساعدك الرقمي</h1><p>اسأل عن الأقسام، اختيار منتج، أو طريقة متابعة الطلب.</p></div><div class="intro-badge">✳ <span>Assistant</span></div></div>
+        <div class="assistant-wrap"><div class="assistant-head"><div class="assistant-avatar">K<span>✦</span></div><div><strong>KORAX Assistant</strong><small><i></i> دليل مساعدة مدمج — دون اتصال بخدمة AI خارجية</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-message bot">أهلاً بيك! أنا مساعد KORAX. أقدر أشرح لك أقسام المنصة وأساعدك توصل للخدمة المناسبة. كيف أساعدك؟</div></div><div class="quick-questions"><button data-question="إزاي أشحن PUBG؟">شحن PUBG</button><button data-question="هل الدفع متاح في بلدي؟">طرق الدفع</button><button data-question="فين ألاقي الأفلام؟">قسم الترفيه</button><button data-question="إزاي أتابع الطلب؟">متابعة الطلب</button></div><form class="chat-input" id="chatForm"><input id="chatInput" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="submit" aria-label="إرسال">➤</button></form></div>
+        <p class="fine-print">المساعد الحالي دليل محلي تجريبي. تفعيل نموذج ذكاء اصطناعي حقيقي يتطلب مزوّد خدمة ومفتاحاً سرياً محفوظاً على الخادم، وليس داخل المتصفح.</p>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-intro"><div><span class="section-kicker">ADMIN WORKSPACE</span><h1>لوحة الإدارة</h1><p>معاينة للوحة التحكم قبل إضافة دخول إداري آمن وخادم فعلي.</p></div><div class="intro-badge warning-badge">⚙ <span>معاينة محلية</span></div></div>
+        <div class="notice-bar warning-notice"><span>⚠</span><div><strong>ليست لوحة إدارة إنتاجية</strong><small>هذه الشاشة لا تحمي بيانات أو تنفّذ مدفوعات. لا تستخدمها لإدارة عملاء حقيقيين قبل إضافة تسجيل دخول وصلاحيات على الخادم.</small></div></div>
+        <div class="admin-stats"><div><small>الطلبات على هذا الجهاز</small><strong id="adminOrders">0</strong></div><div><small>تذاكر الدعم المحلية</small><strong id="adminTickets">0</strong></div><div><small>منتجات الكتالوج</small><strong id="adminProducts">0</strong></div><div><small>حالة الدفع</small><strong class="status-off">غير مفعّل</strong></div></div>
+        <div class="section-heading"><div><span class="section-kicker">LOCAL DATA</span><h2>طلبات المعاينة</h2></div><button class="text-link" data-action="export-data">تصدير البيانات التجريبية ↓</button></div><div id="adminOrderList"></div>
+      </section>
+
+      <footer class="footer"><div class="footer-brand">KORAX <span>×</span></div><p>وجهتك الرقمية للألعاب والخدمات والترفيه القانوني.</p><div class="footer-links"><a href="#privacy" data-modal="privacy">الخصوصية</a><a href="#terms" data-modal="terms">الشروط</a><a href="#support" data-go="support">الدعم</a></div><small>© <span id="year"></span> KORAX. جميع الحقوق محفوظة.</small></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="القائمة السفلية"><button class="active" data-page="home"><span>⌂</span><small>الرئيسية</small></button><button data-page="topup"><span>◈</span><small>الشحن</small></button><button data-page="entertainment"><span>▷</span><small>الترفيه</small></button><button data-page="wallet"><span>▤</span><small>المحفظة</small></button><button data-page="orders"><span>◷</span><small>طلباتي</small></button></nav>
+
+  <button class="floating-cart" id="cartButton" aria-label="سلة المشتريات"><span>▣</span><b id="cartCount">0</b></button>
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="سلة المشتريات"><div class="drawer-head"><div><span class="section-kicker">YOUR CART</span><h2>سلة المشتريات</h2></div><button class="close-btn" data-close="cartDrawer">×</button></div><div id="cartItems" class="drawer-body"></div><div class="drawer-foot"><div class="cart-total"><span>الإجمالي التوضيحي</span><strong id="cartTotal">$0.00</strong></div><small>الأسعار تجريبية وليست عروض بيع فعلية.</small><button class="btn btn-primary full-btn" id="checkoutBtn">متابعة الطلب <span>←</span></button></div></aside>
+
+  <div class="modal" id="regionModal" role="dialog" aria-modal="true" aria-labelledby="regionTitle"><div class="modal-head"><div><span class="section-kicker">YOUR REGION</span><h2 id="regionTitle">الدولة والمنطقة</h2></div><button class="close-btn" data-close="regionModal">×</button></div><p class="modal-sub">اختار بلدك لعرض خيارات مناسبة. الدفع والتوفر يعتمدان على التاجر والمورّد.</p><label class="modal-label">الدولة<select id="countrySelect"><option value="EG">مصر</option><option value="SA">السعودية</option><option value="AE">الإمارات</option><option value="KW">الكويت</option><option value="QA">قطر</option><option value="BH">البحرين</option><option value="OM">عُمان</option><option value="JO">الأردن</option><option value="IQ">العراق</option><option value="MA">المغرب</option><option value="DZ">الجزائر</option><option value="TN">تونس</option><option value="LB">لبنان</option><option value="US">دولي / أخرى</option></select></label><div class="region-info"><span>🌐</span><div><strong>التغطية الدولية قيد الإعداد</strong><small>لن نعرض طريقة دفع على أنها متاحة قبل التحقق من مزوّد الدفع في بلدك.</small></div></div><button class="btn btn-primary full-btn" id="saveRegion">حفظ الدولة</button></div>
+
+  <div class="modal wide-modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle"><div class="modal-head"><div><span class="section-kicker">SECURE CHECKOUT</span><h2 id="checkoutTitle">مراجعة الطلب</h2></div><button class="close-btn" data-close="checkoutModal">×</button></div><div id="checkoutContent"></div></div>
+
+  <div class="modal" id="profileModal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="section-kicker">MY SPACE</span><h2>حسابي</h2></div><button class="close-btn" data-close="profileModal">×</button></div><p class="modal-sub">ملف محلي للمعاينة. تسجيل الدخول الحقيقي سيُضاف مع خادم مصادقة آمن.</p><label class="modal-label">اسم العرض<input id="profileName" maxlength="40" placeholder="اسمك"></label><label class="modal-label">البريد الإلكتروني (اختياري)<input id="profileEmail" type="email" placeholder="you@example.com"></label><button class="btn btn-primary full-btn" id="saveProfile">حفظ الملف المحلي</button><button class="text-link danger-link" id="clearLocalData">مسح بيانات هذا الجهاز</button></div>
+
+  <div class="modal" id="subscriptionModal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="section-kicker">REMINDER</span><h2>إضافة اشتراك</h2></div><button class="close-btn" data-close="subscriptionModal">×</button></div><form id="subscriptionForm"><label class="modal-label">اسم الخدمة<input id="subName" required maxlength="60" placeholder="مثال: منصة بث"></label><label class="modal-label">موعد التجديد<select id="subCycle"><option>شهري</option><option>سنوي</option><option>أسبوعي</option></select></label><label class="modal-label">تاريخ التجديد<input id="subDate" type="date"></label><button class="btn btn-primary full-btn" type="submit">حفظ التذكير</button><small class="form-hint">لن يتم خصم أي مبلغ أو تجديد اشتراك تلقائياً.</small></form></div>
+
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true"><div class="modal-head"><div><span class="section-kicker">KORAX INFORMATION</span><h2 id="infoTitle">معلومات</h2></div><button class="close-btn" data-close="infoModal">×</button></div><div id="infoBody" class="info-body"></div></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+  <script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
