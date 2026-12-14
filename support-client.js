@@ -9,8 +9,13 @@
   const status = (msg, kind = "") => { const el = $("supportAuthStatus"); el.textContent = msg; el.className = "support-auth-status " + kind; };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
   const call = async (method, body, query = "") => {
-    const { data, error } = await client.functions.invoke("support-api" + query, { method, body, headers: { Authorization: "Bearer " + session.access_token } });
-    if (error) throw error;
+    const response = await fetch(SUPABASE_URL + "/functions/v1/support-api" + query, {
+      method,
+      headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + session.access_token },
+      ...(body === undefined ? {} : { body: JSON.stringify(body) })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "support_request_failed");
     return data;
   };
   async function refreshTickets() {
