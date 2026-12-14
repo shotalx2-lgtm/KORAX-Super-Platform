@@ -1,0 +1,17 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+local.properties
+
+# Android / Gradle
+.gradle/
+**/build/
+.idea/
+*.iml
+captures/
+
+# Supabase local runtime
+supabase/.temp/
