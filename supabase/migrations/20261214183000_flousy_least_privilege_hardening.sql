@@ -19,6 +19,7 @@ grant insert, update, delete on public.countries, public.currencies, public.cate
 grant select on public.coupons to authenticated;
 
 -- Customer-owned records are read-only from the browser.
+grant select on public.wallet_balances to authenticated;
 grant select on public.profiles, public.orders, public.order_items,
   public.payment_transactions, public.wallet_ledger, public.reward_ledger,
   public.coupon_redemptions, public.support_tickets, public.support_messages,
