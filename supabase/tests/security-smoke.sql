@@ -20,6 +20,12 @@ begin
   if not (select rowsecurity from pg_tables where schemaname='public' and tablename='inbox_messages') then
     raise exception 'Inbox messages must have RLS enabled';
   end if;
+  if not (select rowsecurity from pg_tables where schemaname='public' and tablename='user_consents') then
+    raise exception 'Consent history must have RLS enabled';
+  end if;
+  if has_table_privilege('authenticated', 'public.user_consents', 'INSERT') then
+    raise exception 'Customers must record consent through the trusted server';
+  end if;
   if not (select rowsecurity from pg_tables where schemaname='public' and tablename='security_events') then
     raise exception 'Security events must have RLS enabled';
   end if;
